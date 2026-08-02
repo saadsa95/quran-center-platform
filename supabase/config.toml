@@ -1,0 +1,4 @@
+project_id = "baophsozonmyslvhzdhf"
+
+[functions.center-api]
+verify_jwt = false

@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>تسجيل طالب جديد | مركز أهل القرآن</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="page-shell register-shell">
+    <div class="register-card enrollment-card">
+      <a class="brand" href="./index.html">
+        <img class="brand-logo" src="./assets/images/logo.jpg" alt="شعار مركز أهل القرآن">
+        <div>
+          <strong>مركز أهل القرآن</strong>
+          <span>استمارة تسجيل موحدة</span>
+        </div>
+      </a>
+
+      <div class="enrollment-hero">
+        <div>
+          <p class="eyebrow">تسجيل الطلاب الجدد</p>
+          <h1>استمارة معيارية لجميع الدورات</h1>
+        </div>
+        <div class="hero-ribbon">
+          <span>برنامج الحفظ</span>
+          <span>برنامج التلاوة</span>
+          <span>برنامج التجويد</span>
+          <span>القاعدة النورانية</span>
+        </div>
+      </div>
+
+      <form id="enrollmentForm" class="form-grid">
+        <label>
+          اسم الطالب الكامل
+          <input type="text" name="studentName" required>
+        </label>
+        <label>
+          تاريخ الميلاد
+          <input type="date" name="birthDate" required>
+        </label>
+        <label>
+          العمر
+          <input type="number" name="age" min="4" max="100" required>
+        </label>
+        <label>
+          المدينة / الحي
+          <input type="text" name="city" required>
+        </label>
+        <label>
+          اسم ولي الأمر
+          <input type="text" name="guardianName" required>
+        </label>
+        <label>
+          رقم الهاتف
+          <input type="tel" name="phone" required>
+        </label>
+        <label>
+          البريد الإلكتروني
+          <input type="email" name="email">
+        </label>
+        <label>
+          الدورة المطلوبة
+          <select name="course" required>
+            <option value="برنامج الحفظ">برنامج الحفظ</option>
+            <option value="برنامج التلاوة">برنامج التلاوة</option>
+            <option value="برنامج التجويد">برنامج التجويد</option>
+            <option value="القاعدة النورانية">القاعدة النورانية</option>
+            <option value="برنامج المراجعة">برنامج المراجعة</option>
+          </select>
+        </label>
+        <label>
+          المستوى الحالي
+          <select name="level" required>
+            <option value="مبتدئ">مبتدئ</option>
+            <option value="متوسط">متوسط</option>
+            <option value="متقدم">متقدم</option>
+          </select>
+        </label>
+        <label>
+          الفترة المفضلة
+          <select name="preferredTime" required>
+            <option value="صباحي">صباحي</option>
+            <option value="بعد العصر">بعد العصر</option>
+            <option value="مسائي">مسائي</option>
+          </select>
+        </label>
+        <label class="full-span">
+          الخبرة السابقة
+          <textarea name="previousExperience" rows="4" placeholder="اذكر ما تم حفظه أو المستوى الحالي إن وجد"></textarea>
+        </label>
+        <label class="full-span">
+          ملاحظات صحية أو تربوية
+          <textarea name="healthNotes" rows="4" placeholder="اختياري"></textarea>
+        </label>
+        <button class="primary-btn full-width" type="submit">إرسال طلب التسجيل</button>
+        <a class="secondary-btn register-link full-width" href="./index.html">العودة إلى الموقع</a>
+        <p id="enrollmentMessage" class="auth-message"></p>
+      </form>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.56.0"></script>
+  <script src="./config.js?v=4.0.0"></script>
+  <script src="./scripts/supabase-adapter.js?v=4.0.0"></script>
+  <script src="./scripts/enroll.js?v=4.0.0"></script>
+</body>
+</html>
+

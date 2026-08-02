@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0d5c48">
+  <title>منصة عطاء لإدارة مركز أهل القرآن</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css?v=4.0.0">
+</head>
+<body class="role-guest">
+  <div class="app-shell">
+    <aside class="sidebar" id="appSidebar" aria-label="التنقل الرئيسي">
+      <a class="brand" href="#home" data-nav-target="home">
+        <img class="brand-logo" src="./assets/images/logo.jpg" alt="شعار مركز أهل القرآن">
+        <div class="brand-copy">
+          <strong>منصة عطاء</strong>
+          <span>إدارة مركز أهل القرآن</span>
+        </div>
+      </a>
+
+      <nav class="nav-links">
+        <div class="nav-group">
+          <span class="nav-group-title">المنصة</span>
+          <button class="nav-link" type="button" data-nav-target="home" data-page-label="لوحة التحكم" >
+              <span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10.5V20h13v-9.5"/><path d="M9.5 20v-6h5v6"/></svg></span>
+              <span>لوحة التحكم</span>
+            </button>
+          <button class="nav-link" type="button" data-nav-target="about" data-page-label="من نحن" >
+              <span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 10v6"/><path d="M12 7h.01"/></svg></span>
+              <span>من نحن</span>
+            </button>
+          <button class="nav-link" type="button" data-nav-target="vision" data-page-label="الرؤية والهدف" >
+              <span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6Z"/></svg></span>
+              <span>الرؤية والهدف</span>
+            </button>
+        </div>
+        <div class="nav-group">
+          <span class="nav-group-title">الإدارة التعليمية</span>
+          <button class="nav-link" type="button" data-nav-target="students" data-page-label="الطلاب والطلبات" >
+              <span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
+              <span>الطلاب والطلبات</span>
+            </button>
+          <button class="nav-link" type="button" data-nav-target="teachers" data-page-label="المدرسون والحلقات" >
+              <span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 7 9-4 9 4-9 4-9-4Z"/><path d="M7 9.5V14c0 2 2.2 4 5 4s5-2 5-4V9.5"/><path d="M21 7v7"/></svg></span>
+              <span>المدرسون والحلقات</span>
+            </button>
+          <button class="nav-link" type="button" data-nav-target="grades" data-page-label="التقييمات والعلامات" >
+              <span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V9"/><path d="M10 19V5"/><path d="M16 19v-7"/><path d="M22 19H2"/></svg></span>
+              <span>التقييمات والعلامات</span>
+            </button>
+        </div>
+        <div class="nav-group">
+          <span class="nav-group-title">المحتوى والتواصل</span>
+          <button class="nav-link" type="button" data-nav-target="library" data-page-label="المكتبة" >
+              <span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></svg></span>
+              <span>المكتبة</span>
+            </button>
+          <button class="nav-link" type="button" data-nav-target="announcements" data-page-label="الإعلانات" >
+              <span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 11 18-5v12L3 14v-3Z"/><path d="M11.6 16.1 13 21H8l-1.2-6"/></svg></span>
+              <span>الإعلانات</span>
+            </button>
+        </div>
+        <div class="nav-group">
+          <span class="nav-group-title">الإدارة والرقابة</span>
+          <button class="nav-link" type="button" data-nav-target="accounts" data-page-label="الحسابات والصلاحيات" >
+              <span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="10" r="2.5"/><path d="M5.5 17a3.5 3.5 0 0 1 7 0"/><path d="M15 8h3"/><path d="M15 12h3"/></svg></span>
+              <span>الحسابات والصلاحيات</span>
+            </button>
+          <button class="nav-link" type="button" data-nav-target="reports" data-page-label="التقارير" >
+              <span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h12l4 4v14H4V3Z"/><path d="M16 3v5h5"/><path d="M8 13h8"/><path d="M8 17h6"/></svg></span>
+              <span>التقارير</span>
+            </button>
+          <button class="nav-link" type="button" data-nav-target="audit" data-page-label="سجل النشاط" >
+              <span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8v4l3 2"/><circle cx="12" cy="12" r="9"/><path d="M3 4v5h5"/></svg></span>
+              <span>سجل النشاط</span>
+            </button>
+        </div>
+        <div class="nav-group nav-group-public">
+          <span class="nav-group-title">الخدمات العامة</span>
+          <button class="nav-link" type="button" data-nav-target="registration" data-page-label="تسجيل الطلاب" >
+              <span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg></span>
+              <span>تسجيل الطلاب</span>
+            </button>
+          <button class="nav-link" type="button" data-nav-target="login" data-page-label="تسجيل الدخول" >
+              <span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8l4 4-4 4"/><path d="M18 12H8"/><path d="M10 4H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h5"/></svg></span>
+              <span>تسجيل الدخول</span>
+            </button>
+          <button class="nav-link" type="button" data-nav-target="contact" data-page-label="التواصل" >
+              <span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.9.33 1.78.62 2.63a2 2 0 0 1-.45 2.11L8 9.73a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.85.29 1.73.5 2.63.62A2 2 0 0 1 22 16.92Z"/></svg></span>
+              <span>التواصل</span>
+            </button>
+        </div>
+      </nav>
+
+      <div class="sidebar-footer">
+        <span class="system-status"><i></i> النظام يعمل بصورة طبيعية</span>
+        <small>الإصدار 4.0.0</small>
+      </div>
+    </aside>
+
+    <button class="sidebar-overlay" id="sidebarOverlay" type="button" aria-label="إغلاق القائمة"></button>
+
+    <div class="workspace">
+      <header class="workspace-header">
+        <div class="workspace-title-wrap">
+          <button id="sidebarToggle" class="icon-btn sidebar-toggle" type="button" aria-label="فتح القائمة" aria-controls="appSidebar" aria-expanded="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+          </button>
+          <div>
+            <p class="workspace-kicker" id="pageEyebrow">نظام الإدارة</p>
+            <h1 id="pageTitle">لوحة التحكم</h1>
+          </div>
+        </div>
+
+        <nav class="portal-nav" id="portalNav" aria-label="التنقل العام">
+          <button type="button" data-nav-target="home">الرئيسية</button>
+          <button type="button" data-nav-target="about">من نحن</button>
+          <button type="button" data-nav-target="vision">الرؤية</button>
+          <button type="button" data-nav-target="students">الطلاب</button>
+          <button type="button" data-nav-target="teachers">حلقاتي</button>
+          <button type="button" data-nav-target="grades">التقييمات</button>
+          <button type="button" data-nav-target="reports">النتائج</button>
+          <button type="button" data-nav-target="library">المكتبة</button>
+          <button type="button" data-nav-target="announcements">الإعلانات</button>
+          <button type="button" data-nav-target="registration">تسجيل الطلاب</button>
+          <button type="button" data-nav-target="contact">التواصل</button>
+          <button type="button" data-nav-target="login">دخول الإدارة والمتابعة</button>
+        </nav>
+
+        <div class="header-tools">
+          <div class="date-chip" aria-label="التاريخ والوقت الحالي">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            <span id="liveClock">--:--</span>
+          </div>
+          <div class="session-box">
+            <span class="user-avatar" id="userAvatar">ز</span>
+            <div class="session-copy">
+              <strong id="sessionName">غير مسجل</strong>
+              <small><span class="badge soft" id="roleBadge">زائر</span><span id="sessionMeta">محتوى عام فقط</span></small>
+            </div>
+            <button id="changePasswordBtn" class="secondary-btn compact-btn hidden" type="button">تغيير كلمة المرور</button>
+            <button id="logoutBtn" class="secondary-btn compact-btn hidden" type="button">تسجيل الخروج</button>
+          </div>
+        </div>
+      </header>
+
+      <div class="workspace-content">
+        <main class="workspace-main">
+      <section class="page-section active" data-page="home">
+        <section class="dashboard-hero">
+          <div class="hero-copy">
+            <span class="hero-label">مركز أهل القرآن</span>
+            <h2>بيئة قرآنية تجمع الحفظ والإتقان والرعاية التربوية</h2>
+            <p class="hero-text">يستعرض الزائر برامج المركز وأخباره مباشرة، بينما يحصل المدير والمعلم على بوابات إدارة ومتابعة مخصصة وآمنة.</p>
+            <div class="hero-actions portal-actions" data-roles="admin,teacher">
+              <button class="primary-btn" type="button" data-nav-target="students">إدارة الطلاب</button>
+              <button class="secondary-btn" type="button" data-nav-target="reports">عرض التقارير</button>
+            </div>
+          </div>
+          <div class="hero-visual">
+            <img src="./assets/images/children-hero.svg" alt="طلاب في حلقة قرآن" class="hero-image">
+          </div>
+        </section>
+
+        <section class="section stats-section">
+          <div class="section-heading dashboard-heading">
+            <div>
+              <p class="eyebrow">مؤشرات فورية</p>
+              <h2>ملخص حالة المركز</h2>
+            </div>
+            <span class="badge soft">محدّث من قاعدة البيانات</span>
+          </div>
+          <div class="stats-grid">
+            <article class="stat-card"><span class="stat-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><div><strong id="studentsCount">0</strong><span>طالب مسجل</span></div></article>
+            <article class="stat-card"><span class="stat-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m3 7 9-4 9 4-9 4-9-4Z"/><path d="M7 9.5V14c0 2 2.2 4 5 4s5-2 5-4V9.5"/><path d="M21 7v7"/></svg></span><div><strong id="teachersCount">0</strong><span>مدرس</span></div></article>
+            <article class="stat-card"><span class="stat-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m3 11 18-5v12L3 14v-3Z"/><path d="M11.6 16.1 13 21H8l-1.2-6"/></svg></span><div><strong id="announcementCount">0</strong><span>إعلان منشور</span></div></article>
+            <article class="stat-card"><span class="stat-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H11v18H6.5A2.5 2.5 0 0 0 4 22V4.5Z"/><path d="M20 4.5A2.5 2.5 0 0 0 17.5 2H13v18h4.5A2.5 2.5 0 0 1 20 22V4.5Z"/></svg></span><div><strong id="huffazCount">0</strong><span>حافظًا للقرآن كاملًا</span></div></article>
+          </div>
+        </section>
+
+        <section class="section" data-roles="admin,teacher">
+          <div class="section-heading">
+            <p class="eyebrow">لوحة التشغيل</p>
+            <h2>وصول سريع إلى مهام الإدارة اليومية</h2>
+          </div>
+          <div class="ops-grid">
+            <button class="ops-card" type="button" data-nav-target="students">
+              <span class="badge">الطلاب</span>
+              <strong>إدارة السجلات والحلقات</strong>
+              <small>إضافة وتعديل الطلاب ومراجعة المجموعات</small>
+            </button>
+            <button class="ops-card" type="button" data-nav-target="grades">
+              <span class="badge">العلامات</span>
+              <strong>إدخال التقييمات والمتابعة</strong>
+              <small>عرض نتائج الحلقة الحالية وتحديثها بسرعة</small>
+            </button>
+            <button class="ops-card" type="button" data-nav-target="teachers">
+              <span class="badge">المدرسون</span>
+              <strong>ربط الكوادر بالحلقات</strong>
+              <small>تنظيم الحلقات وتوزيع المدرسين عليها</small>
+            </button>
+            <button class="ops-card" type="button" data-nav-target="reports" data-roles="admin">
+              <span class="badge">التقارير</span>
+              <strong>قراءة مؤشرات الأداء</strong>
+              <small>ملخصات سريعة عن الطلاب والتقييمات</small>
+            </button>
+            <button class="ops-card" type="button" data-nav-target="accounts" data-roles="admin">
+              <span class="badge">الحسابات</span>
+              <strong>ضبط الأدوار والصلاحيات</strong>
+              <small>مراجعة الحسابات المسجلة وتعديل صلاحياتها</small>
+            </button>
+            <button class="ops-card" type="button" data-nav-target="audit" data-roles="admin">
+              <span class="badge">النشاط</span>
+              <strong>مراقبة العمليات الإدارية</strong>
+              <small>سجل تدقيق لكل إضافة وتعديل وحذف ونسخ احتياطي</small>
+            </button>
+          </div>
+        </section>
+
+
+        <section class="section">
+          <div class="section-heading">
+            <p class="eyebrow">الخدمات</p>
+            <h2>الخدمات التي يقدمها المركز</h2>
+          </div>
+          <div class="service-grid">
+            <article class="service-card">
+              <h3>حلقات تحفيظ القرآن</h3>
+              <p>برامج منتظمة لحفظ القرآن الكريم ومراجعته حسب الفئات والمستويات.</p>
+            </article>
+            <article class="service-card">
+              <h3>تعليم التلاوة والتجويد</h3>
+              <p>دروس متخصصة في تصحيح التلاوة وإتقان أحكام التجويد نظريًا وعمليًا.</p>
+            </article>
+            <article class="service-card">
+              <h3>برامج تأسيس للصغار</h3>
+              <p>تأسيس القراءة القرآنية والقاعدة النورانية بأساليب مناسبة للمبتدئين.</p>
+            </article>
+            <article class="service-card">
+              <h3>متابعة تربوية وتقارير</h3>
+              <p>متابعة دورية للطلاب مع تواصل مستمر مع أولياء الأمور وتقارير تقدم واضحة.</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="quick-grid">
+            <article class="quick-card">
+              <span class="badge">الحلقات</span>
+              <h3>إدارة مرنة</h3>
+              <p>ربط مباشر بين الحلقة والمدرس والطالب.</p>
+            </article>
+            <article class="quick-card">
+              <span class="badge">النتائج</span>
+              <h3>متابعة يومية</h3>
+              <p>إدخال سريع للعلامات مع عرض حي للمستوى.</p>
+            </article>
+            <article class="quick-card">
+              <span class="badge">الحسابات</span>
+              <h3>صلاحيات واضحة</h3>
+              <p>لوحة مخصصة للمدير لإدارة الأدوار.</p>
+            </article>
+          </div>
+        </section>
+
+      </section>
+
+      <section class="page-section" data-page="about">
+        <section class="section">
+          <div class="section-heading">
+            <p class="eyebrow">من نحن</p>
+            <h2>هوية مركز أهل القرآن</h2>
+          </div>
+          <div class="panel prose-panel">
+            <p>
+              مركز أهل القرآن مركز تعليمي وتربوي يعنى بخدمة كتاب الله من خلال برامج الحفظ والتلاوة والتجويد
+              والتأسيس، ويعمل على بناء بيئة منظمة تجمع بين الإتقان العلمي والرعاية التربوية والمتابعة المستمرة
+              للطلاب بالتعاون مع أولياء الأمور.
+            </p>
+            <p>
+              يضم المركز حلقات متعددة بإشراف نخبة من المعلمين، ويقدّم مسارات مناسبة لمختلف الأعمار
+              والمستويات، مع عناية خاصة بقياس التقدم وتطوير أداء الطلاب بصورة منتظمة وواضحة.
+            </p>
+          </div>
+        </section>
+      </section>
+
+      <section class="page-section" data-page="vision">
+        <section class="section">
+          <div class="section-heading">
+            <p class="eyebrow">الرؤية والهدف</p>
+            <h2>المرتكزات الأساسية للمركز</h2>
+          </div>
+          <div class="vision-grid">
+            <article class="info-card accent-card">
+              <img class="vision-image" src="./assets/images/vision.svg" alt="صورة معبرة عن الرؤية">
+              <h3>الرؤية</h3>
+              <p>إعداد جيل مرتبط بكتاب الله، متقن للتلاوة والحفظ، ومعتز بقيم القرآن في حياته اليومية.</p>
+            </article>
+            <article class="info-card">
+              <img class="vision-image" src="./assets/images/goal.svg" alt="صورة معبرة عن الهدف">
+              <h3>الهدف</h3>
+              <p>تقديم تعليم قرآني متدرج يراعي الفروق الفردية، ويعزز جودة الحفظ والتلاوة والمتابعة.</p>
+            </article>
+            <article class="info-card">
+              <img class="vision-image" src="./assets/images/mission.svg" alt="صورة معبرة عن الرسالة">
+              <h3>الرسالة</h3>
+              <p>بناء بيئة تعليمية موثوقة تجمع بين الإتقان، الانضباط، والتواصل الفعال مع الأسرة والمجتمع.</p>
+            </article>
+          </div>
+        </section>
+      </section>
+
+      <section class="page-section" data-page="students" data-roles="admin,teacher">
+        <section class="section">
+          <div class="section-heading">
+            <p class="eyebrow">الطلاب</p>
+            <h2>إدارة الطلاب بحسب الحلقات</h2>
+          </div>
+
+          <div class="students-layout">
+            <div class="panel student-create-panel" data-roles="admin">
+              <h3>إضافة طالب</h3>
+              <form id="studentForm" class="form-grid extended-form">
+                <label>اسم الطالب<input type="text" name="name" required></label>
+                <label>سنة الميلاد<input type="number" name="birthYear" min="1900" max="2200"></label>
+                <label>الحلقة<select id="studentCircleSelect" name="circleId" required></select></label>
+                <label>المستوى<input type="text" name="level" placeholder="المستوى الدراسي أو القرآني"></label>
+                <label>الحفظ<input type="text" name="memorization" placeholder="مقدار الحفظ الحالي"></label>
+                <label>حالة الطالب<input type="text" name="status" placeholder="مستمر، منقطع، متوقف..."></label>
+                <label>ولي الأمر<input type="text" name="guardian"></label>
+                <label>رقم الهاتف<input type="tel" name="phone"></label>
+                <label>اسم الأب<input type="text" name="fatherName"></label>
+                <label>اسم الأم<input type="text" name="motherName"></label>
+                <label>عدد أفراد الأسرة<input type="text" name="familyMembers"></label>
+                <label>الملتزمون في المركز<input type="text" name="centerMembers"></label>
+                <label>عمل المعيل<input type="text" name="providerJob"></label>
+                <label>الدراسة<input type="text" name="education"></label>
+                <label>بلد التولد<input type="text" name="birthPlace"></label>
+                <label>السكن<input type="text" name="residence"></label>
+                <label>الوضع الصحي<input type="text" name="healthStatus"></label>
+                <label>الحفظ الحالي<input type="text" name="currentMemorization"></label>
+                <label>التجويد<input type="text" name="tajweed"></label>
+                <label>الحلقة السابقة<input type="text" name="previousCircle"></label>
+                <label>الحفظ السابق<input type="text" name="previousMemorization"></label>
+                <label>الحالة السابقة<input type="text" name="previousStatus"></label>
+                <label>المصحف<input type="text" name="mushaf"></label>
+                <label>قرب المنزل<input type="text" name="nearbyHome"></label>
+                <label class="full-span">ملاحظات<textarea name="notes" rows="3"></textarea></label>
+                <button class="primary-btn full-width" type="submit">حفظ بيانات الطالب</button>
+              </form>
+            </div>
+
+            <div class="panel students-record-panel">
+              <div class="panel-head">
+                <h3>سجل الطلاب</h3>
+                <span class="badge soft">مجموعات الحلقات</span>
+              </div>
+              <div class="toolbar">
+                <input id="studentSearchInput" type="search" placeholder="بحث باسم الطالب">
+                <select id="studentFilterCircle">
+                  <option value="">كل الحلقات</option>
+                </select>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>الاسم</th>
+                      <th>المواليد</th>
+                      <th>الحلقة</th>
+                      <th>المستوى</th>
+                      <th>الحفظ</th>
+                      <th>ولي الأمر</th>
+                      <th>الحالة</th>
+                      <th data-roles="admin">الإجراء</th>
+                    </tr>
+                  </thead>
+                  <tbody id="studentsTableBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel utility-panel">
+            <div class="panel-head">
+              <h3>مجموعات الطلاب حسب الحلقة</h3>
+              <span class="badge soft">تنظيم بصري</span>
+            </div>
+            <div id="circleGroups" class="circle-groups"></div>
+          </div>
+
+          <div class="panel utility-panel" data-roles="admin">
+            <div class="panel-head">
+              <h3>طلبات التسجيل الجديدة</h3>
+              <span class="badge soft">استقبال موحد</span>
+            </div>
+            <div id="applicationsList" class="grades-list"></div>
+          </div>
+        </section>
+      </section>
+
+      <section class="page-section" data-page="teachers" data-roles="admin,teacher">
+        <section class="section">
+          <div class="section-heading">
+            <p class="eyebrow">المدرسون والحلقات</p>
+            <h2>حفظ بيانات المدرسين وربطهم بالحلقات</h2>
+          </div>
+
+          <div class="dashboard-grid">
+            <div class="panel" data-roles="admin">
+              <h3>إضافة حلقة</h3>
+              <form id="circleForm" class="form-grid">
+                <label>
+                  اسم الحلقة
+                  <input type="text" name="name" required>
+                </label>
+                <label>
+                  الموعد
+                  <input type="text" name="schedule" placeholder="السبت - الإثنين - الأربعاء" required>
+                </label>
+                <button class="primary-btn full-width" type="submit">إضافة الحلقة</button>
+              </form>
+            </div>
+
+            <div class="panel" data-roles="admin">
+              <h3>إدارة حسابات المعلمين</h3>
+              <p class="panel-note">يُنشأ حساب المعلم بالبريد وكلمة المرور من صفحة الحسابات، ثم تُحدد حلقاته من نفس النموذج.</p>
+              <button class="primary-btn" type="button" data-nav-target="accounts">فتح إدارة الحسابات</button>
+            </div>
+          </div>
+
+          <div class="panel utility-panel" data-roles="teacher">
+            <div class="panel-head">
+              <h3>ملخص حلقاتي</h3>
+              <span class="badge soft">عرض مخصص للمعلم</span>
+            </div>
+            <div id="teacherCircleSummary" class="grades-list"></div>
+          </div>
+
+          <div class="dashboard-grid">
+            <div class="panel">
+              <div class="panel-head">
+                <h3>سجل الحلقات</h3>
+                <span class="badge soft">حلقات القرآن</span>
+              </div>
+              <div id="circlesList" class="grades-list"></div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-head">
+                <h3>سجل المدرسين</h3>
+                <span class="badge soft">الربط بالحلقات</span>
+              </div>
+              <div id="teachersList" class="grades-list"></div>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <section class="page-section" data-page="grades" data-roles="admin,teacher">
+        <section class="section">
+          <div class="section-heading">
+            <p class="eyebrow">العلامات</p>
+            <h2>إدارة سبر المستوى والسبر الإداري</h2>
+          </div>
+
+          <div class="dashboard-grid">
+            <div class="panel" data-roles="admin,teacher">
+              <h3>إضافة تقييم</h3>
+              <form id="gradeForm" class="form-grid extended-form">
+                <label>نوع التقييم
+                  <select name="evaluationType" id="evaluationTypeSelect">
+                    <option value="سبر مستوى">سبر مستوى</option>
+                    <option value="سبر إداري">سبر إداري</option>
+                  </select>
+                </label>
+                <label data-grade-modes="all">تاريخ التقييم<input type="date" name="assessmentDate" required></label>
+                <label data-grade-modes="all">الحلقة<select id="gradeCircleSelect" name="circleId" required></select></label>
+                <label data-grade-modes="all">أستاذ الحلقة<input id="gradeTeacherDisplay" type="text" readonly placeholder="يُحدد تلقائيًا حسب الحلقة"></label>
+                <label data-grade-modes="all">الطالب<select id="studentSelect" name="studentId" required></select></label>
+
+                <label id="levelDescriptionField" data-grade-modes="سبر مستوى" hidden>المستوى
+                  <select id="partOrLevelInput" name="partOrLevel" required>
+                    <option value="">اختر المستوى</option>
+                    <option value="المستوى الأول">المستوى الأول</option>
+                    <option value="المستوى الثاني">المستوى الثاني</option>
+                    <option value="المستوى الثالث">المستوى الثالث</option>
+                    <option value="المستوى الرابع">المستوى الرابع</option>
+                    <option value="المستوى الخامس">المستوى الخامس</option>
+                  </select>
+                </label>
+                <label id="administrativePartField" data-grade-modes="سبر إداري" hidden>الجزء
+                  <select id="administrativePartSelect" name="partOrLevel" required>
+                    <option value="">اختر الجزء</option>
+                    <option value="الجزء الأول">الجزء الأول</option>
+                    <option value="الجزء الثاني">الجزء الثاني</option>
+                    <option value="الجزء الثالث">الجزء الثالث</option>
+                    <option value="الجزء الرابع">الجزء الرابع</option>
+                    <option value="الجزء الخامس">الجزء الخامس</option>
+                    <option value="الجزء السادس">الجزء السادس</option>
+                    <option value="الجزء السابع">الجزء السابع</option>
+                    <option value="الجزء الثامن">الجزء الثامن</option>
+                    <option value="الجزء التاسع">الجزء التاسع</option>
+                    <option value="الجزء العاشر">الجزء العاشر</option>
+                    <option value="الجزء الحادي عشر">الجزء الحادي عشر</option>
+                    <option value="الجزء الثاني عشر">الجزء الثاني عشر</option>
+                    <option value="الجزء الثالث عشر">الجزء الثالث عشر</option>
+                    <option value="الجزء الرابع عشر">الجزء الرابع عشر</option>
+                    <option value="الجزء الخامس عشر">الجزء الخامس عشر</option>
+                    <option value="الجزء السادس عشر">الجزء السادس عشر</option>
+                    <option value="الجزء السابع عشر">الجزء السابع عشر</option>
+                    <option value="الجزء الثامن عشر">الجزء الثامن عشر</option>
+                    <option value="الجزء التاسع عشر">الجزء التاسع عشر</option>
+                    <option value="الجزء العشرون">الجزء العشرون</option>
+                    <option value="الجزء الحادي والعشرون">الجزء الحادي والعشرون</option>
+                    <option value="الجزء الثاني والعشرون">الجزء الثاني والعشرون</option>
+                    <option value="الجزء الثالث والعشرون">الجزء الثالث والعشرون</option>
+                    <option value="الجزء الرابع والعشرون">الجزء الرابع والعشرون</option>
+                    <option value="الجزء الخامس والعشرون">الجزء الخامس والعشرون</option>
+                    <option value="الجزء السادس والعشرون">الجزء السادس والعشرون</option>
+                    <option value="الجزء السابع والعشرون">الجزء السابع والعشرون</option>
+                    <option value="قد سمع">قد سمع</option>
+                    <option value="تبارك">تبارك</option>
+                    <option value="عم">عم</option>
+                  </select>
+                </label>
+                <label data-grade-modes="سبر مستوى,سبر إداري" hidden>أستاذ السبر<input type="text" name="examiner"></label>
+                <label data-grade-modes="سبر مستوى,سبر إداري" hidden>التاريخ الهجري<input id="hijriDateInput" type="text" name="hijriDate" placeholder="يُحدد تلقائيًا بتاريخ اليوم" readonly></label>
+                <label data-grade-modes="سبر مستوى,سبر إداري" hidden>النتيجة<input id="gradeResultInput" type="number" name="result" min="0" max="100" placeholder="من 100" required></label>
+                <label data-grade-modes="سبر مستوى,سبر إداري" hidden>التقييم<input id="gradeRatingInput" type="text" name="rating" placeholder="يُحسب تلقائيًا حسب النتيجة" readonly></label>
+                <label data-grade-modes="سبر مستوى,سبر إداري" hidden>مكرّم<input type="text" name="honored" placeholder="مثال: كتاب جيد"></label>
+                <label data-grade-modes="سبر مستوى,سبر إداري" data-roles="admin" hidden>الشهادة<input id="certificateStatusInput" type="text" name="certificateStatus" placeholder="يُملأ تلقائيًا عند تصدير الشهادة" readonly></label>
+                <label class="full-span" data-grade-modes="سبر مستوى,سبر إداري" hidden>رسالة الإرسال<textarea id="gradeMessageInput" name="message" rows="6" placeholder="تُنشأ تلقائيًا بعد اختيار الطالب والجزء وإدخال النتيجة" readonly></textarea></label>
+                <div id="telegramDeliveryStatus" class="full-span certificate-hint" data-grade-modes="سبر مستوى,سبر إداري" hidden>بعد حفظ تقييم جديد ستُرسل الرسالة تلقائيًا إلى مجموعة الأهالي في تلغرام.</div>
+
+                <div class="full-span grade-form-actions">
+                  <button id="gradeSubmitBtn" class="primary-btn" type="submit">حفظ التقييم</button>
+                  <button id="cancelGradeEditBtn" class="secondary-btn hidden" type="button">إلغاء التعديل</button>
+                </div>
+              </form>
+            </div>
+
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <h3>سجل العلامات</h3>
+              <span class="badge soft">مصنف حسب الصلاحية</span>
+            </div>
+            <div class="toolbar">
+              <input id="gradeSearchInput" type="search" placeholder="بحث باسم الطالب">
+              <select id="gradeFilterCircle">
+                <option value="">كل الحلقات</option>
+              </select>
+              <select id="gradeFilterType">
+                <option value="">كل أنواع السبر</option>
+                <option value="سبر مستوى">سبر مستوى</option>
+                <option value="سبر إداري">سبر إداري</option>
+              </select>
+              <select id="gradeFilterCertificate" data-roles="admin" aria-label="فلترة حسب حالة الشهادة">
+                <option value="">كل حالات الشهادات</option>
+                <option value="pending">لم يتم التصدير</option>
+                <option value="exported">تم</option>
+              </select>
+            </div>
+            <div class="toolbar certificate-toolbar" data-roles="admin">
+              <div class="certificate-toolbar-actions">
+                <button id="selectAllGradesBtn" class="secondary-btn mini-btn" type="button">تحديد كل الظاهر</button>
+                <button id="clearSelectedGradesBtn" class="secondary-btn mini-btn" type="button">إلغاء التحديد</button>
+                <select id="certificateTemplateSelect">
+                  <option value="auto">القالب التلقائي</option>
+                  <option value="general">الشهادة الإلكترونية</option>
+                  <option value="level">شهادة سبر المستوى</option>
+                </select>
+                <button id="exportCertificatesBtn" class="primary-btn mini-btn" type="button">تصدير الشهادات المحددة</button>
+              </div>
+              <small id="selectedGradesCount" class="panel-note">لم يتم تحديد شهادات بعد.</small>
+              <small id="certificateFontStatus" class="panel-note certificate-font-status">جارٍ فحص خط الشهادة...</small>
+            </div>
+            <div id="gradesList" class="grades-list"></div>
+          </div>
+        </section>
+      </section>
+
+      <section class="page-section" data-page="library">
+        <section class="section">
+          <div class="section-heading">
+            <p class="eyebrow">المكتبة</p>
+            <h2>الكتب والمراجع المقترحة</h2>
+          </div>
+
+          <div class="panel" data-roles="admin">
+            <h3>إضافة مرجع أو كتاب</h3>
+            <form id="bookForm" class="form-grid">
+              <label>
+                اسم الكتاب
+                <input type="text" name="title" required>
+              </label>
+              <label>
+                التصنيف
+                <input type="text" name="category" required>
+              </label>
+              <label>
+                المؤلف
+                <input type="text" name="author" required>
+              </label>
+              <label>
+                ملف الكتاب PDF
+                <input id="bookPdfInput" type="file" name="pdfFile" accept="application/pdf,.pdf" required>
+                <small class="field-help">الحد الأعلى 100 ميغابايت، وسيكون الملف متاحًا للتحميل من بطاقة الكتاب.</small>
+              </label>
+              <label class="full-span">
+                وصف مختصر
+                <textarea name="description" rows="4" required></textarea>
+              </label>
+              <button class="primary-btn full-width" type="submit">إضافة المرجع</button>
+            </form>
+          </div>
+
+          <div id="booksList" class="library-grid"></div>
+          <input id="bookPdfReplaceInput" class="hidden" type="file" accept="application/pdf,.pdf" aria-hidden="true">
+        </section>
+      </section>
+
+      <section class="page-section" data-page="announcements">
+        <section class="section">
+          <div class="section-heading inline-heading">
+            <div>
+              <p class="eyebrow">الإعلانات</p>
+              <h2>آخر المستجدات والأنشطة</h2>
+            </div>
+            <span class="badge">محدثة باستمرار</span>
+          </div>
+
+          <div class="panel" data-roles="admin">
+            <h3>إضافة إعلان</h3>
+            <form id="announcementForm" class="form-grid">
+              <label>
+                عنوان الإعلان
+                <input type="text" name="title" required>
+              </label>
+              <label>
+                التاريخ
+                <input type="date" name="date" required>
+              </label>
+              <label class="full-span">
+                محتوى الإعلان
+                <textarea name="content" rows="4" required></textarea>
+              </label>
+              <button class="primary-btn full-width" type="submit">نشر الإعلان</button>
+            </form>
+          </div>
+
+          <div id="announcementsList" class="announcement-grid"></div>
+        </section>
+      </section>
+
+      <section class="page-section" data-page="accounts" data-roles="admin">
+        <section class="section">
+          <div class="section-heading">
+            <p class="eyebrow">الحسابات</p>
+            <h2>صفحة المدير لإدارة المستخدمين والصلاحيات</h2>
+          </div>
+
+          <div class="dashboard-grid account-layout">
+            <div class="panel">
+              <div class="panel-head"><h3>إنشاء حساب</h3><span class="badge soft">مدير / معلم</span></div>
+              <form id="accountForm" class="form-grid">
+                <label>الاسم الكامل<input type="text" name="fullName" required></label>
+                <label>البريد الإلكتروني<input type="email" name="email" required></label>
+                <label>رقم الهاتف<input type="tel" name="phone"></label>
+                <label>نوع الحساب
+                  <select name="role" id="accountRoleSelect" required>
+                    <option value="teacher">معلم</option>
+                    <option value="admin">مدير</option>
+                  </select>
+                </label>
+                <label>كلمة المرور<input type="password" name="password" minlength="6" required></label>
+                <label>الحالة
+                  <select name="isActive"><option value="1">مفعّل</option><option value="0">غير مفعّل</option></select>
+                </label>
+                <label class="full-span account-teacher-field">حلقات المعلم<select id="accountCircleSelect" name="circleIds" multiple></select></label>
+                <button class="primary-btn full-width" type="submit">إنشاء الحساب</button>
+              </form>
+            </div>
+            <div class="panel">
+              <div class="panel-head"><h3>الحسابات المسجلة</h3><span class="badge soft">دخول بالبريد وكلمة المرور</span></div>
+              <div class="table-wrap">
+                <table class="accounts-table">
+                  <thead><tr><th>الاسم</th><th>البريد</th><th>الدور</th><th>الربط</th><th>الحالة</th><th>الإجراء</th></tr></thead>
+                  <tbody id="accountsTableBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <section class="page-section" data-page="reports" data-roles="admin">
+        <section class="section">
+          <div class="section-heading">
+            <p class="eyebrow">التقارير</p>
+            <h2>ملخصات أداء حسب الدور الحالي</h2>
+          </div>
+
+          <div class="dashboard-grid">
+            <div class="panel">
+              <div class="panel-head">
+                <h3>مؤشرات سريعة</h3>
+                <span class="badge soft">ملخص</span>
+              </div>
+              <div id="reportsSummary" class="report-stack"></div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-head">
+                <h3>تفاصيل الطلاب</h3>
+                <span class="badge soft">تقارير مفصلة</span>
+              </div>
+              <div id="reportsCards" class="grades-list"></div>
+            </div>
+          </div>
+
+          <div class="panel utility-panel" data-roles="admin">
+            <div class="panel-head">
+              <h3>أدوات النظام</h3>
+              <span class="badge soft">نسخ احتياطي</span>
+            </div>
+            <div class="hero-actions">
+              <button id="backupBtn" class="primary-btn" type="button">تحميل نسخة احتياطية لقاعدة البيانات</button>
+              <button id="exportBtn" class="secondary-btn" type="button">تصدير البيانات JSON</button>
+              <button id="resetBtn" class="secondary-btn" type="button">تحديث البيانات</button>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <section class="page-section" data-page="audit" data-roles="admin">
+        <section class="section">
+          <div class="section-heading">
+            <p class="eyebrow">سجل النشاط</p>
+            <h2>متابعة العمليات الإدارية الحساسة</h2>
+          </div>
+
+          <div class="panel utility-panel">
+            <div class="panel-head">
+              <h3>آخر العمليات</h3>
+              <span class="badge soft">تدقيق ومراجعة</span>
+            </div>
+            <p class="panel-note">يعرض هذا السجل عمليات الدخول، الإضافة، التعديل، الحذف، تغيير حالات الطلبات، وإنشاء النسخ الاحتياطية.</p>
+            <div id="auditLogsList" class="audit-list"></div>
+          </div>
+        </section>
+      </section>
+
+    </main>
+
+    <section class="auth-section special-page hidden" id="loginSection" aria-labelledby="loginTitle">
+      <div class="auth-card">
+        <div>
+          <p class="eyebrow">الدخول</p>
+          <h2 id="loginTitle">تسجيل الدخول</h2>
+        </div>
+
+        <form id="loginForm" class="form-grid compact-form">
+          <label>
+            البريد الإلكتروني
+            <input type="email" name="email" placeholder="name@example.com" required autocomplete="email">
+          </label>
+          <label>
+            كلمة المرور
+            <input type="password" name="password" placeholder="123456" required>
+          </label>
+          <button class="primary-btn" type="submit">تسجيل الدخول</button>
+          <p id="authMessage" class="auth-message"></p>
+        </form>
+      </div>
+    </section>
+
+    <section class="section special-page hidden" id="contactSection" aria-labelledby="contactTitle">
+      <div class="contact-card">
+        <div>
+          <p class="eyebrow">التواصل</p>
+          <h2 id="contactTitle">تابع المركز وتواصل عبر القنوات الرسمية</h2>
+        </div>
+        <div class="social-links">
+          <a class="social-link youtube" href="https://www.youtube.com/@-ataa3120/" target="_blank" rel="noreferrer">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.4 3.5 12 3.5 12 3.5s-7.4 0-9.4.6A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c2 .6 9.4.6 9.4.6s7.4 0 9.4-.6a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.2 3.6-6.2 3.6Z"/></svg>
+            <span>يوتيوب</span>
+          </a>
+          <a class="social-link facebook" href="https://www.facebook.com/p/-100057282737498/" target="_blank" rel="noreferrer">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 21v-8h2.7l.4-3h-3.1V8.1c0-.9.3-1.5 1.6-1.5H17V3.9c-.3 0-1.3-.1-2.5-.1-2.4 0-4 1.4-4 4.1V10H8v3h2.5v8h3Z"/></svg>
+            <span>فيس بوك</span>
+          </a>
+          <a class="social-link telegram" href="https://t.me/zahraamasjeedataa/" target="_blank" rel="noreferrer">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21.9 4.6-3.2 15.2c-.2 1.1-.9 1.3-1.9.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.3-8.4c.4-.3-.1-.5-.6-.2L6.1 13.3l-4.9-1.5c-1.1-.3-1.1-1 .2-1.5L20.2 3c.9-.3 1.8.2 1.7 1.6Z"/></svg>
+            <span>تلغرام</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="page-section registration-page-section" data-page="registration" id="studentRegistrationSection">
+        <section class="section registration-section">
+          <div class="registration-card">
+            <div class="registration-card-copy">
+              <span class="registration-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg>
+              </span>
+              <div>
+                <p class="eyebrow">خدمة التسجيل الإلكتروني</p>
+                <h2>الرابط الموحد لتسجيل الطلاب</h2>
+                <p>يمكن للطالب أو ولي الأمر تقديم طلب التسجيل من خلال النموذج الموحد، ثم تتابع إدارة المركز الطلب من داخل المنصة.</p>
+              </div>
+            </div>
+            <a class="primary-btn registration-primary-link" href="./enroll.html">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+              <span>فتح نموذج تسجيل الطلاب</span>
+            </a>
+          </div>
+        </section>
+      </section>
+
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+  <div id="editModal" class="modal hidden">
+    <div class="modal-card">
+      <div class="panel-head">
+        <h3 id="editModalTitle">تعديل</h3>
+        <button id="closeModalBtn" class="secondary-btn mini-btn" type="button">إغلاق</button>
+      </div>
+      <form id="editForm" class="form-grid">
+        <div id="editFormFields" class="form-grid full-span"></div>
+        <button class="primary-btn full-width" type="submit">حفظ التعديلات</button>
+      </form>
+    </div>
+  </div>
+  <div id="passwordModal" class="modal hidden">
+    <div class="modal-card auth-modal-card">
+      <div class="panel-head">
+        <h3>تغيير كلمة المرور</h3>
+        <button id="closePasswordModalBtn" class="secondary-btn mini-btn" type="button">إغلاق</button>
+      </div>
+      <p id="passwordModalNote" class="panel-note">استخدم كلمة مرور جديدة لا تقل عن 6 أحرف.</p>
+      <form id="changePasswordForm" class="form-grid compact-form">
+        <label>كلمة المرور الحالية<input type="password" name="currentPassword" minlength="6" required autocomplete="current-password"></label>
+        <label>كلمة المرور الجديدة<input type="password" name="newPassword" minlength="6" required autocomplete="new-password"></label>
+        <label>تأكيد كلمة المرور الجديدة<input type="password" name="confirmPassword" minlength="6" required autocomplete="new-password"></label>
+        <button class="primary-btn full-width" type="submit">حفظ كلمة المرور</button>
+      </form>
+    </div>
+  </div>
+  <div id="accountModal" class="modal hidden">
+    <div class="modal-card">
+      <div class="panel-head"><h3>تعديل الحساب</h3><button id="closeAccountModalBtn" class="secondary-btn mini-btn" type="button">إغلاق</button></div>
+      <form id="accountEditForm" class="form-grid">
+        <input type="hidden" name="id">
+        <label>الاسم الكامل<input type="text" name="fullName" required></label>
+        <label>البريد الإلكتروني<input type="email" name="email" required></label>
+        <label>رقم الهاتف<input type="tel" name="phone"></label>
+        <label>نوع الحساب<select name="role"><option value="teacher">معلم</option><option value="admin">مدير</option></select></label>
+        <label>كلمة مرور جديدة<input type="password" name="password" minlength="6" placeholder="اتركها فارغة دون تغيير"></label>
+        <label>الحالة<select name="isActive"><option value="1">مفعّل</option><option value="0">غير مفعّل</option></select></label>
+        <label class="full-span account-edit-teacher-field">حلقات المعلم<select id="accountEditCircleSelect" name="circleIds" multiple></select></label>
+        <button class="primary-btn full-width" type="submit">حفظ الحساب</button>
+      </form>
+    </div>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.56.0"></script>
+  <script src="./config.js?v=4.0.0"></script>
+  <script src="./scripts/supabase-adapter.js?v=4.0.0"></script>
+  <script src="./scripts/app.js?v=4.0.0"></script>
+</body>
+</html>
+
+
+

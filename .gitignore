@@ -1,0 +1,11 @@
+node_modules/
+.env
+.env.*
+!.env.example
+public/config.js
+migration-source/*.db
+migration-source/*.db-*
+migration-source/library/
+migration-output/
+*.zip
+.DS_Store

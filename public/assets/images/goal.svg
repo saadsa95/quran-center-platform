@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-labelledby="title">
+  <title id="title">صورة معبرة عن الهدف</title>
+  <rect width="640" height="360" rx="28" fill="#edf8f2"/>
+  <circle cx="320" cy="180" r="112" fill="#d7f0e3"/>
+  <circle cx="320" cy="180" r="78" fill="#9bd6b8"/>
+  <circle cx="320" cy="180" r="46" fill="#2f8f68"/>
+  <circle cx="320" cy="180" r="18" fill="#fff"/>
+  <path d="M166 82 306 160" stroke="#0f5a43" stroke-width="16" stroke-linecap="round"/>
+  <path d="m302 156 68-16-32 58Z" fill="#0f5a43"/>
+</svg>
