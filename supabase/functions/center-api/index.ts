@@ -80,6 +80,22 @@ function text(value: unknown, label: string, min = 1, max = 1000, required = tru
   return normalized;
 }
 
+function normalizeMatchText(value: unknown) {
+  return String(value ?? "")
+    .normalize("NFKC")
+    .replace(/\u0640/g, "")
+    .replace(/[\u064B-\u065F\u0670\u06D6-\u06ED]/g, "")
+    .replace(/[أإآٱ]/g, "ا")
+    .replace(/ى/g, "ي")
+    .replace(/ؤ/g, "و")
+    .replace(/ئ/g, "ي")
+    .replace(/ة/g, "ه")
+    .toLocaleLowerCase("ar")
+    .replace(/[^\p{L}\p{N}]+/gu, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
 function integer(value: unknown, label: string, min = 0, max = 1_000_000_000) {
   const n = Number(value);
   if (!Number.isInteger(n) || n < min || n > max) httpError(400, `${label} غير صالح`);
@@ -700,6 +716,61 @@ async function handleApi(req: Request, path: string, method: string, body: any) 
       await writeAudit(req, profile, "delete", "circle", id, `حذف حلقة رقم ${id}`);
       return { ok: true };
     }
+  }
+
+  if (path === "/api/students/import" && method === "POST") {
+    requireRole(profile, "admin");
+    if (!Array.isArray(body.students) || !body.students.length) httpError(400, "ملف الطلاب لا يحتوي على بيانات");
+    if (body.students.length > 500) httpError(400, "الحد الأقصى للاستيراد في المرة الواحدة هو 500 طالب");
+
+    // نتحقق من كامل الدفعة قبل أي كتابة حتى لا ينتج استيراد جزئي عند وجود صف غير صالح.
+    const payloads = body.students.map((student: any) => studentPayload(student));
+    const circleIds = [...new Set(payloads.map((student: any) => Number(student.circle_id)))];
+    const { data: circles, error: circlesError } = await service.from("circles").select("id").in("id", circleIds);
+    assertDb(circlesError);
+    const availableCircleIds = new Set((circles || []).map((circle: any) => Number(circle.id)));
+    if (circleIds.some((id) => !availableCircleIds.has(id))) httpError(400, "يتضمن الملف حلقة غير موجودة");
+
+    const { data: existingStudents, error: existingError } = await service
+      .from("students")
+      .select("name,circle_id")
+      .in("circle_id", circleIds);
+    assertDb(existingError);
+    const knownKeys = new Set((existingStudents || []).map((student: any) => (
+      `${Number(student.circle_id)}:${normalizeMatchText(student.name)}`
+    )));
+    const skippedNames: string[] = [];
+    const rowsToInsert: any[] = [];
+
+    payloads.forEach((student: any) => {
+      const key = `${Number(student.circle_id)}:${normalizeMatchText(student.name)}`;
+      if (knownKeys.has(key)) {
+        skippedNames.push(student.name);
+        return;
+      }
+      knownKeys.add(key);
+      rowsToInsert.push({ ...student, created_at: nowIso() });
+    });
+
+    let insertedRows: any[] = [];
+    if (rowsToInsert.length) {
+      const { data, error } = await service.from("students").insert(rowsToInsert).select("id,name,circle_id");
+      assertDb(error);
+      insertedRows = data || [];
+    }
+    await writeAudit(
+      req,
+      profile,
+      "import",
+      "student",
+      null,
+      `استيراد طلاب من Excel: أضيف ${insertedRows.length} وتجاوز ${skippedNames.length} مكررًا`
+    );
+    return {
+      importedCount: insertedRows.length,
+      skippedCount: skippedNames.length,
+      skippedNames: skippedNames.slice(0, 50)
+    };
   }
 
   const studentCircleMatch = path.match(/^\/api\/students\/(\d+)\/circle$/);
