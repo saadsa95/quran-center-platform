@@ -1,6 +1,10 @@
 {
   "name": "quran-center-supabase",
+<<<<<<< HEAD
   "version": "4.1.1",
+=======
+  "version": "4.1.0",
+>>>>>>> 32a90c695082e6e8a53f67b6854a060db8d19c5c
   "private": true,
   "type": "module",
   "description": "منصة مركز أهل القرآن - GitHub Pages + Supabase",
