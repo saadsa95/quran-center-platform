@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css?v=4.0.0">
+  <link rel="stylesheet" href="./styles.css?v=4.1.0">
 </head>
 <body class="role-guest">
   <div class="app-shell">
@@ -97,7 +97,7 @@
 
       <div class="sidebar-footer">
         <span class="system-status"><i></i> النظام يعمل بصورة طبيعية</span>
-        <small>الإصدار 4.0.0</small>
+        <small>الإصدار 4.1.0</small>
       </div>
     </aside>
 
@@ -323,7 +323,14 @@
 
           <div class="students-layout">
             <div class="panel student-create-panel" data-roles="admin">
-              <h3>إضافة طالب</h3>
+              <div class="panel-head student-import-head">
+                <h3>إضافة طالب</h3>
+                <div class="file-action-group">
+                  <button id="importStudentsExcelBtn" class="secondary-btn mini-btn" type="button">إضافة طلاب من ملف Excel</button>
+                  <input id="importStudentsExcelInput" class="hidden" type="file" accept=".xlsx,.xls,.csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel,text/csv">
+                </div>
+              </div>
+              <small id="studentImportStatus" class="panel-note import-status">يجب أن يتضمن الملف عمود «اسم الطالب». يمكن كتابة اسم الحلقة أو رقمها، وإن غاب العمود تُستخدم الحلقة المحددة أدناه.</small>
               <form id="studentForm" class="form-grid extended-form">
                 <label>اسم الطالب<input type="text" name="name" required></label>
                 <label>سنة الميلاد<input type="number" name="birthYear" min="1900" max="2200"></label>
@@ -577,8 +584,13 @@
                   <option value="level">شهادة سبر المستوى</option>
                 </select>
                 <button id="exportCertificatesBtn" class="primary-btn mini-btn" type="button">تصدير الشهادات المحددة</button>
+                <div class="file-action-group">
+                  <button id="exportCertificatesFromExcelBtn" class="secondary-btn mini-btn" type="button">تحميل ملف طلاب وتصدير شهاداتهم</button>
+                  <input id="exportCertificatesFromExcelInput" class="hidden" type="file" accept=".xlsx,.xls,.csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel,text/csv">
+                </div>
               </div>
               <small id="selectedGradesCount" class="panel-note">لم يتم تحديد شهادات بعد.</small>
+              <small id="certificateExcelStatus" class="panel-note import-status">يقبل ملفًا يحتوي على «اسم الطالب» أو قائمة أسماء في العمود الأول. هذا التصدير لا يغيّر حالة الشهادة في قاعدة البيانات.</small>
               <small id="certificateFontStatus" class="panel-note certificate-font-status">جارٍ فحص خط الشهادة...</small>
             </div>
             <div id="gradesList" class="grades-list"></div>
@@ -874,11 +886,10 @@
     </div>
   </div>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.56.0"></script>
-  <script src="./config.js?v=4.0.0"></script>
-  <script src="./scripts/supabase-adapter.js?v=4.0.0"></script>
-  <script src="./scripts/app.js?v=4.0.0"></script>
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+  <script src="./config.js?v=4.1.0"></script>
+  <script src="./scripts/supabase-adapter.js?v=4.1.0"></script>
+  <script src="./scripts/app.js?v=4.1.0"></script>
 </body>
 </html>
-
-
 

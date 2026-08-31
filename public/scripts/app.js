@@ -47,6 +47,9 @@ const elements = {
   authMessage: document.getElementById("authMessage"),
   loginForm: document.getElementById("loginForm"),
   studentForm: document.getElementById("studentForm"),
+  importStudentsExcelBtn: document.getElementById("importStudentsExcelBtn"),
+  importStudentsExcelInput: document.getElementById("importStudentsExcelInput"),
+  studentImportStatus: document.getElementById("studentImportStatus"),
   circleForm: document.getElementById("circleForm"),
   teacherForm: document.getElementById("teacherForm"),
   gradeForm: document.getElementById("gradeForm"),
@@ -120,6 +123,9 @@ const elements = {
   certificateStatusInput: document.getElementById("certificateStatusInput"),
   hijriDateInput: document.getElementById("hijriDateInput"),
   exportCertificatesBtn: document.getElementById("exportCertificatesBtn"),
+  exportCertificatesFromExcelBtn: document.getElementById("exportCertificatesFromExcelBtn"),
+  exportCertificatesFromExcelInput: document.getElementById("exportCertificatesFromExcelInput"),
+  certificateExcelStatus: document.getElementById("certificateExcelStatus"),
   selectAllGradesBtn: document.getElementById("selectAllGradesBtn"),
   clearSelectedGradesBtn: document.getElementById("clearSelectedGradesBtn"),
   certificateTemplateSelect: document.getElementById("certificateTemplateSelect"),
@@ -169,6 +175,7 @@ const auditActionLabels = {
   logout: "خروج",
   register: "تسجيل",
   create: "إضافة",
+  import: "استيراد",
   update: "تعديل",
   delete: "حذف",
   upload: "رفع ملف",
@@ -334,6 +341,327 @@ function setAuthMessage(message, isError = false) {
 async function api(path, options = {}) {
   if (!window.centerCloud) throw new Error("تعذر تحميل موصل Supabase");
   return window.centerCloud.api(path, options);
+}
+
+const spreadsheetFileMaxBytes = 10 * 1024 * 1024;
+const spreadsheetRowLimit = 500;
+
+const studentSpreadsheetAliases = {
+  name: ["اسم الطالب", "الطالب", "الاسم الكامل", "الاسم", "student name", "student_name", "student", "name"],
+  birthYear: ["سنة الميلاد", "عام الميلاد", "المواليد", "birth year", "birth_year"],
+  circleId: ["رقم الحلقة", "معرف الحلقة", "circle id", "circle_id"],
+  circleName: ["اسم الحلقة", "الحلقة", "circle name", "circle_name", "circle"],
+  level: ["المستوى", "المستوى الدراسي", "level"],
+  memorization: ["الحفظ", "مقدار الحفظ", "memorization"],
+  status: ["حالة الطالب", "الحالة", "status"],
+  guardian: ["ولي الأمر", "اسم ولي الأمر", "ولي الامر", "guardian", "guardian name"],
+  phone: ["رقم الهاتف", "الهاتف", "الجوال", "phone", "mobile"],
+  fatherName: ["اسم الأب", "اسم الاب", "father name", "father_name"],
+  motherName: ["اسم الأم", "اسم الام", "mother name", "mother_name"],
+  familyMembers: ["عدد أفراد الأسرة", "افراد الأسرة", "أفراد الأسرة", "family members", "family_members"],
+  centerMembers: ["الملتزمون في المركز", "الملتزمون بالمركز", "center members", "center_members"],
+  providerJob: ["عمل المعيل", "مهنة المعيل", "provider job", "provider_job"],
+  education: ["الدراسة", "التحصيل الدراسي", "education"],
+  birthPlace: ["بلد التولد", "مكان الميلاد", "birth place", "birth_place"],
+  residence: ["السكن", "مكان السكن", "residence"],
+  healthStatus: ["الوضع الصحي", "الحالة الصحية", "health status", "health_status"],
+  currentMemorization: ["الحفظ الحالي", "current memorization", "current_memorization"],
+  tajweed: ["التجويد", "tajweed"],
+  previousCircle: ["الحلقة السابقة", "previous circle", "previous_circle"],
+  previousMemorization: ["الحفظ السابق", "previous memorization", "previous_memorization"],
+  previousStatus: ["الحالة السابقة", "previous status", "previous_status"],
+  mushaf: ["المصحف", "mushaf"],
+  nearbyHome: ["قرب المنزل", "قريب من المنزل", "nearby home", "nearby_home"],
+  notes: ["ملاحظات", "ملاحظات الطالب", "notes", "student notes", "student_notes"]
+};
+
+const certificateSpreadsheetAliases = {
+  studentName: ["اسم الطالب", "أسماء الطلاب", "اسماء الطلاب", "الطلاب", "الطالب", "الاسم الكامل", "الاسم", "student name", "student_name", "student", "name"],
+  studentId: ["رقم الطالب", "معرف الطالب", "student id", "student_id"],
+  gradeId: ["رقم التقييم", "معرف التقييم", "رقم السجل", "grade id", "grade_id"],
+  circleId: ["رقم الحلقة", "معرف الحلقة", "circle id", "circle_id"],
+  circleName: ["اسم الحلقة", "الحلقة", "circle name", "circle_name", "circle"],
+  evaluationType: ["نوع التقييم", "نوع السبر", "الشهادة", "evaluation type", "evaluation_type"],
+  partOrLevel: ["الجزء أو المستوى", "الجزء او المستوى", "الجزء", "المستوى", "part or level", "part_or_level"]
+};
+
+function toLatinDigits(value) {
+  return String(value ?? "")
+    .replace(/[٠-٩]/g, (digit) => String("٠١٢٣٤٥٦٧٨٩".indexOf(digit)))
+    .replace(/[۰-۹]/g, (digit) => String("۰۱۲۳۴۵۶۷۸۹".indexOf(digit)));
+}
+
+function normalizeLookupValue(value) {
+  return toLatinDigits(value)
+    .normalize("NFKC")
+    .replace(/\u0640/g, "")
+    .replace(/[\u064B-\u065F\u0670\u06D6-\u06ED]/g, "")
+    .replace(/[أإآٱ]/g, "ا")
+    .replace(/ى/g, "ي")
+    .replace(/ؤ/g, "و")
+    .replace(/ئ/g, "ي")
+    .replace(/ة/g, "ه")
+    .toLocaleLowerCase("ar")
+    .replace(/[^\p{L}\p{N}]+/gu, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function spreadsheetHasValue(value) {
+  return value !== null && value !== undefined && String(value).trim() !== "";
+}
+
+function spreadsheetCellText(value) {
+  return String(value ?? "").replace(/\s+/g, " ").trim();
+}
+
+function setSpreadsheetStatus(element, message, kind = "") {
+  if (!element) return;
+  element.textContent = message;
+  element.classList.toggle("success", kind === "success");
+  element.classList.toggle("error", kind === "error");
+}
+
+function spreadsheetErrorText(error) {
+  const details = Array.isArray(error?.details) ? error.details : [];
+  if (!details.length) return error?.message || "تعذر قراءة ملف Excel";
+  const visible = details.slice(0, 5).join(" — ");
+  const remaining = details.length > 5 ? ` — وهناك ${details.length - 5} أخطاء أخرى.` : "";
+  return `${error.message}: ${visible}${remaining}`;
+}
+
+async function readSpreadsheetMatrix(file) {
+  if (!file) throw new Error("اختر ملف Excel أولاً");
+  if (!window.XLSX) throw new Error("تعذر تحميل مكوّن قراءة Excel؛ أعد تحميل الصفحة ثم حاول مجددًا");
+  const validExtension = /\.(xlsx|xls|csv)$/i.test(file.name || "");
+  const validType = /excel|spreadsheet|csv/i.test(file.type || "");
+  if (!validExtension && !validType) throw new Error("الملف يجب أن يكون بصيغة XLSX أو XLS أو CSV");
+  if (!file.size) throw new Error("ملف Excel فارغ");
+  if (file.size > spreadsheetFileMaxBytes) throw new Error("حجم ملف Excel يتجاوز 10 ميغابايت");
+
+  let workbook;
+  try {
+    workbook = window.XLSX.read(await file.arrayBuffer(), { type: "array", cellDates: false });
+  } catch {
+    throw new Error("تعذر فتح ملف Excel؛ تأكد أنه غير تالف وغير محمي بكلمة مرور");
+  }
+  const firstSheetName = workbook.SheetNames?.[0];
+  if (!firstSheetName) throw new Error("لا توجد أوراق داخل ملف Excel");
+  const matrix = window.XLSX.utils.sheet_to_json(workbook.Sheets[firstSheetName], {
+    header: 1,
+    defval: "",
+    raw: false,
+    blankrows: false
+  }).filter((row) => Array.isArray(row) && row.some(spreadsheetHasValue));
+  if (!matrix.length) throw new Error("ورقة Excel الأولى لا تحتوي على بيانات");
+  if (matrix.length > spreadsheetRowLimit + 1) throw new Error(`الحد الأقصى للاستيراد في المرة الواحدة هو ${spreadsheetRowLimit} طالبًا`);
+  return matrix;
+}
+
+function spreadsheetRecords(matrix, aliases, { requiredFields = [], allowFirstColumnList = false, listField = "" } = {}) {
+  const aliasLookup = new Map();
+  Object.entries(aliases).forEach(([field, fieldAliases]) => {
+    fieldAliases.forEach((alias) => aliasLookup.set(normalizeLookupValue(alias), field));
+  });
+
+  const header = matrix[0] || [];
+  const headerFields = header.map((value) => aliasLookup.get(normalizeLookupValue(value)) || "");
+  const recognizedFields = new Set(headerFields.filter(Boolean));
+  if (!recognizedFields.size) {
+    if (!allowFirstColumnList || !listField) throw new Error("لم يُعثر على عناوين أعمدة معروفة في الصف الأول");
+    const listRecords = matrix
+      .map((row, index) => ({ __rowNumber: index + 1, [listField]: row[0] }))
+      .filter((row) => spreadsheetHasValue(row[listField]));
+    if (!listRecords.length) throw new Error("لا توجد أسماء طلاب في العمود الأول");
+    if (listRecords.length > spreadsheetRowLimit) throw new Error(`الحد الأقصى في المرة الواحدة هو ${spreadsheetRowLimit} طالبًا`);
+    return listRecords;
+  }
+
+  const missingHeaders = requiredFields.filter((field) => !recognizedFields.has(field));
+  if (missingHeaders.length) throw new Error("يجب أن يحتوي الصف الأول على عمود «اسم الطالب»");
+
+  const records = matrix.slice(1).map((row, index) => {
+    const record = { __rowNumber: index + 2 };
+    headerFields.forEach((field, columnIndex) => {
+      if (!field || !spreadsheetHasValue(row[columnIndex]) || spreadsheetHasValue(record[field])) return;
+      record[field] = row[columnIndex];
+    });
+    return record;
+  }).filter((record) => Object.keys(record).some((key) => key !== "__rowNumber" && spreadsheetHasValue(record[key])));
+
+  if (!records.length) throw new Error("لا توجد صفوف بيانات بعد صف العناوين");
+  if (records.length > spreadsheetRowLimit) throw new Error(`الحد الأقصى في المرة الواحدة هو ${spreadsheetRowLimit} طالبًا`);
+  return records;
+}
+
+function spreadsheetCircleId(record, defaultCircleId) {
+  const directIdValue = spreadsheetHasValue(record.circleId) ? record.circleId : null;
+  const circleValue = spreadsheetHasValue(record.circleName) ? record.circleName : null;
+  if (directIdValue !== null) {
+    const id = Number(toLatinDigits(directIdValue));
+    const circle = state.circles.find((item) => Number(item.id) === id);
+    return circle ? { id, usedDefault: false } : { error: `رقم الحلقة «${spreadsheetCellText(directIdValue)}» غير موجود` };
+  }
+  if (circleValue !== null) {
+    const asId = Number(toLatinDigits(circleValue));
+    const byId = Number.isInteger(asId) ? state.circles.find((item) => Number(item.id) === asId) : null;
+    if (byId) return { id: Number(byId.id), usedDefault: false };
+    const normalizedName = normalizeLookupValue(circleValue);
+    const byName = state.circles.find((item) => normalizeLookupValue(item.name) === normalizedName);
+    return byName
+      ? { id: Number(byName.id), usedDefault: false }
+      : { error: `الحلقة «${spreadsheetCellText(circleValue)}» غير موجودة` };
+  }
+  const fallback = state.circles.find((item) => Number(item.id) === Number(defaultCircleId));
+  return fallback
+    ? { id: Number(fallback.id), usedDefault: true }
+    : { error: "لم تُحدد الحلقة في الملف ولا في نموذج الإضافة" };
+}
+
+function spreadsheetBirthYear(value) {
+  if (!spreadsheetHasValue(value)) return null;
+  const normalized = toLatinDigits(value).trim();
+  const direct = Number(normalized);
+  if (Number.isInteger(direct) && direct >= 1900 && direct <= 2200) return direct;
+  const match = normalized.match(/(?:19|20|21)\d{2}/);
+  if (match) return Number(match[0]);
+  return NaN;
+}
+
+function parseStudentSpreadsheet(matrix) {
+  const records = spreadsheetRecords(matrix, studentSpreadsheetAliases, { requiredFields: ["name"] });
+  const defaultCircleId = Number(elements.studentCircleSelect?.value || 0);
+  const textFields = [
+    "level", "memorization", "status", "guardian", "phone", "fatherName", "motherName",
+    "familyMembers", "centerMembers", "providerJob", "education", "birthPlace", "residence",
+    "healthStatus", "currentMemorization", "tajweed", "previousCircle", "previousMemorization",
+    "previousStatus", "mushaf", "nearbyHome", "notes"
+  ];
+  const students = [];
+  const errors = [];
+  let defaultCircleCount = 0;
+
+  records.forEach((record) => {
+    const rowLabel = `الصف ${record.__rowNumber}`;
+    const name = spreadsheetCellText(record.name);
+    if (name.length < 2 || name.length > 160) {
+      errors.push(`${rowLabel}: اسم الطالب مفقود أو غير صالح`);
+      return;
+    }
+    const circle = spreadsheetCircleId(record, defaultCircleId);
+    if (circle.error) {
+      errors.push(`${rowLabel}: ${circle.error}`);
+      return;
+    }
+    const birthYear = spreadsheetBirthYear(record.birthYear);
+    if (Number.isNaN(birthYear)) {
+      errors.push(`${rowLabel}: سنة الميلاد غير صالحة`);
+      return;
+    }
+    const payload = { name, circleId: circle.id, birthYear };
+    textFields.forEach((field) => {
+      if (spreadsheetHasValue(record[field])) payload[field] = spreadsheetCellText(record[field]);
+    });
+    if (circle.usedDefault) defaultCircleCount += 1;
+    students.push(payload);
+  });
+
+  if (errors.length) {
+    const error = new Error("لم تُضف أي بيانات لوجود أخطاء في الملف");
+    error.details = errors;
+    throw error;
+  }
+  if (!students.length) throw new Error("لا توجد بيانات طلاب صالحة للاستيراد");
+  return { students, defaultCircleCount };
+}
+
+function parseCertificateSpreadsheet(matrix) {
+  return spreadsheetRecords(matrix, certificateSpreadsheetAliases, {
+    allowFirstColumnList: true,
+    listField: "studentName"
+  });
+}
+
+function newestGradeFirst(left, right) {
+  const leftTime = Date.parse(left.assessment_date || left.created_at || "") || 0;
+  const rightTime = Date.parse(right.assessment_date || right.created_at || "") || 0;
+  return (rightTime - leftTime) || (Number(right.id) - Number(left.id));
+}
+
+function resolveCertificateGrades(records) {
+  const matches = [];
+  const issues = [];
+  const selectedIds = new Set();
+  let duplicateCount = 0;
+
+  records.forEach((record) => {
+    const rowLabel = `الصف ${record.__rowNumber}`;
+    let candidates = [...state.grades];
+    if (spreadsheetHasValue(record.gradeId)) {
+      const gradeId = Number(toLatinDigits(record.gradeId));
+      if (!Number.isInteger(gradeId)) {
+        issues.push(`${rowLabel}: رقم التقييم غير صالح`);
+        return;
+      }
+      candidates = candidates.filter((grade) => Number(grade.id) === gradeId);
+    } else if (spreadsheetHasValue(record.studentId)) {
+      const studentId = Number(toLatinDigits(record.studentId));
+      if (!Number.isInteger(studentId)) {
+        issues.push(`${rowLabel}: رقم الطالب غير صالح`);
+        return;
+      }
+      candidates = candidates.filter((grade) => Number(grade.student_id) === studentId);
+    } else {
+      const studentName = spreadsheetCellText(record.studentName);
+      if (!studentName) {
+        issues.push(`${rowLabel}: اسم الطالب مفقود`);
+        return;
+      }
+      const normalizedName = normalizeLookupValue(studentName);
+      candidates = candidates.filter((grade) => normalizeLookupValue(grade.student_name) === normalizedName);
+    }
+
+    if (spreadsheetHasValue(record.circleId)) {
+      const circleId = Number(toLatinDigits(record.circleId));
+      candidates = Number.isInteger(circleId)
+        ? candidates.filter((grade) => Number(grade.circle_id) === circleId)
+        : [];
+    } else if (spreadsheetHasValue(record.circleName)) {
+      const normalizedCircle = normalizeLookupValue(record.circleName);
+      candidates = candidates.filter((grade) => normalizeLookupValue(grade.circle_name) === normalizedCircle);
+    }
+    if (spreadsheetHasValue(record.evaluationType)) {
+      const requestedType = normalizeLookupValue(record.evaluationType);
+      candidates = candidates.filter((grade) => {
+        const actualType = normalizeLookupValue(grade.evaluation_type);
+        return actualType === requestedType || actualType.includes(requestedType) || requestedType.includes(actualType);
+      });
+    }
+    if (spreadsheetHasValue(record.partOrLevel)) {
+      const requestedPart = normalizeLookupValue(record.partOrLevel);
+      candidates = candidates.filter((grade) => normalizeLookupValue(grade.part_or_level) === requestedPart);
+    }
+
+    if (!candidates.length) {
+      const label = spreadsheetCellText(record.studentName || record.studentId || record.gradeId || "السجل");
+      issues.push(`${rowLabel}: لا يوجد تقييم مطابق للطالب «${label}»`);
+      return;
+    }
+    const distinctStudents = new Set(candidates.map((grade) => Number(grade.student_id)));
+    if (!spreadsheetHasValue(record.gradeId) && !spreadsheetHasValue(record.studentId) && distinctStudents.size > 1) {
+      issues.push(`${rowLabel}: الاسم مكرر لأكثر من طالب؛ أضف الحلقة أو رقم الطالب`);
+      return;
+    }
+    const grade = candidates.sort(newestGradeFirst)[0];
+    if (selectedIds.has(Number(grade.id))) {
+      duplicateCount += 1;
+      return;
+    }
+    selectedIds.add(Number(grade.id));
+    matches.push(grade);
+  });
+
+  return { matches, issues, duplicateCount };
 }
 
 function validatePdfFile(file) {
@@ -1208,23 +1536,18 @@ async function renderCertificateCanvas(grade, exportedAt = new Date()) {
   return canvas;
 }
 
-async function exportSelectedCertificates() {
-  if (state.session.role !== "admin") throw new Error("تصدير الشهادات متاح للمدير فقط");
-  const selectedIds = [...uiState.selectedGradeIds];
-  if (!selectedIds.length) {
-    throw new Error("حدد الطلاب أو التقييمات المراد تصدير شهاداتها أولاً");
-  }
-  const selectedGrades = state.grades.filter((grade) => selectedIds.includes(Number(grade.id)));
-  if (!selectedGrades.length) {
-    throw new Error("تعذر العثور على السجلات المحددة");
-  }
-
+async function exportCertificateFiles(grades) {
+  if (!Array.isArray(grades) || !grades.length) throw new Error("لا توجد شهادات صالحة للتصدير");
   const files = [];
+  const filenameCounts = new Map();
   const exportedAt = new Date();
-  for (const grade of selectedGrades) {
+  for (const grade of grades) {
     const canvas = await renderCertificateCanvas(grade, exportedAt);
     const blob = await canvasToBlob(canvas);
-    const filename = `${sanitizeFilename(grade.student_name || 'student')}-${sanitizeFilename(grade.evaluation_type || 'certificate')}.png`;
+    const baseName = `${sanitizeFilename(grade.student_name || "student")}-${sanitizeFilename(grade.evaluation_type || "certificate")}`;
+    const occurrence = (filenameCounts.get(baseName) || 0) + 1;
+    filenameCounts.set(baseName, occurrence);
+    const filename = `${baseName}${occurrence > 1 ? `-${occurrence}` : ""}.png`;
     files.push({ name: filename, blob });
   }
 
@@ -1236,12 +1559,54 @@ async function exportSelectedCertificates() {
     downloadBlob(`certificates-${new Date().toISOString().slice(0, 10)}.zip`, zipBlob);
   }
 
+  return files.length;
+}
+
+async function exportSelectedCertificates() {
+  if (state.session.role !== "admin") throw new Error("تصدير الشهادات متاح للمدير فقط");
+  const selectedIds = [...uiState.selectedGradeIds];
+  if (!selectedIds.length) {
+    throw new Error("حدد الطلاب أو التقييمات المراد تصدير شهاداتها أولاً");
+  }
+  const selectedGrades = state.grades.filter((grade) => selectedIds.includes(Number(grade.id)));
+  if (!selectedGrades.length) {
+    throw new Error("تعذر العثور على السجلات المحددة");
+  }
+
+  const exportedCount = await exportCertificateFiles(selectedGrades);
+
   await Promise.all(selectedGrades.map((grade) => api(`/api/grades/${grade.id}/certificate`, {
     method: "PATCH",
     body: JSON.stringify({ status: "تم" })
   })));
-  return files.length;
+  return exportedCount;
 }
+
+async function exportCertificatesFromSpreadsheet(file) {
+  if (state.session.role !== "admin") throw new Error("تصدير الشهادات متاح للمدير فقط");
+  const matrix = await readSpreadsheetMatrix(file);
+  const records = parseCertificateSpreadsheet(matrix);
+  const result = resolveCertificateGrades(records);
+  if (!result.matches.length) {
+    const error = new Error("لم يُعثر على أي تقييم مطابق للملف");
+    error.details = result.issues;
+    throw error;
+  }
+
+  if (result.issues.length || result.duplicateCount) {
+    const notes = [];
+    if (result.issues.length) notes.push(`تعذر مطابقة ${result.issues.length} صف`);
+    if (result.duplicateCount) notes.push(`تكرر ${result.duplicateCount} صف`);
+    const proceed = window.confirm(
+      `تم العثور على ${result.matches.length} شهادة صالحة. ${notes.join("، ")}. هل تريد تصدير الشهادات المطابقة فقط؟`
+    );
+    if (!proceed) return { cancelled: true, count: 0, ...result };
+  }
+
+  const count = await exportCertificateFiles(result.matches);
+  return { cancelled: false, count, ...result };
+}
+
 function closeSidebar() {
   document.body.classList.remove("sidebar-open");
   elements.sidebarToggle?.setAttribute("aria-expanded", "false");
@@ -2294,6 +2659,63 @@ elements.studentForm?.addEventListener("submit", async (event) => {
   }
 });
 
+elements.importStudentsExcelBtn?.addEventListener("click", () => {
+  if (state.session.role !== "admin") {
+    setToast("استيراد الطلاب متاح للمدير فقط.", true);
+    return;
+  }
+  if (!state.circles.length) {
+    setToast("أضف حلقة واحدة على الأقل قبل استيراد الطلاب.", true);
+    return;
+  }
+  elements.importStudentsExcelInput?.click();
+});
+
+elements.importStudentsExcelInput?.addEventListener("change", async (event) => {
+  const file = event.target.files?.[0];
+  if (!file) return;
+  const button = elements.importStudentsExcelBtn;
+  const originalText = button?.textContent || "إضافة طلاب من ملف Excel";
+  if (button) {
+    button.disabled = true;
+    button.textContent = "جارٍ فحص الملف...";
+  }
+  setSpreadsheetStatus(elements.studentImportStatus, "جارٍ قراءة الملف والتحقق من بيانات الطلاب...");
+  try {
+    const matrix = await readSpreadsheetMatrix(file);
+    const parsed = parseStudentSpreadsheet(matrix);
+    const defaultCircle = state.circles.find((circle) => Number(circle.id) === Number(elements.studentCircleSelect?.value));
+    const defaultNote = parsed.defaultCircleCount
+      ? ` سيُسند ${parsed.defaultCircleCount} منهم إلى حلقة «${defaultCircle?.name || "الحلقة المحددة"}» لعدم وجود حلقة في صفوفهم.`
+      : "";
+    const confirmed = window.confirm(`سيتم فحص وإضافة ${parsed.students.length} طالبًا من الملف.${defaultNote} هل تريد المتابعة؟`);
+    if (!confirmed) {
+      setSpreadsheetStatus(elements.studentImportStatus, "تم إلغاء الاستيراد ولم تتغير قاعدة البيانات.");
+      return;
+    }
+    if (button) button.textContent = "جارٍ إضافة الطلاب...";
+    const result = await api("/api/students/import", {
+      method: "POST",
+      body: JSON.stringify({ students: parsed.students })
+    });
+    await loadDashboard();
+    const skippedNote = result.skippedCount ? `، وتجاوز ${result.skippedCount} طالبًا مكررًا ضمن الحلقة نفسها` : "";
+    const message = `تمت إضافة ${result.importedCount || 0} طالبًا${skippedNote}.`;
+    setSpreadsheetStatus(elements.studentImportStatus, message, "success");
+    setToast(message);
+  } catch (error) {
+    const message = spreadsheetErrorText(error);
+    setSpreadsheetStatus(elements.studentImportStatus, message, "error");
+    setToast(error.message || "تعذر استيراد الطلاب", true);
+  } finally {
+    event.target.value = "";
+    if (button) {
+      button.disabled = false;
+      button.textContent = originalText;
+    }
+  }
+});
+
 elements.gradeForm?.addEventListener("submit", async (event) => {
   event.preventDefault();
   const form = event.currentTarget;
@@ -2495,6 +2917,50 @@ elements.exportCertificatesBtn?.addEventListener("click", async () => {
   } finally {
     button.disabled = false;
     button.textContent = originalText;
+  }
+});
+
+elements.exportCertificatesFromExcelBtn?.addEventListener("click", () => {
+  if (state.session.role !== "admin") {
+    setToast("تصدير الشهادات متاح للمدير فقط.", true);
+    return;
+  }
+  elements.exportCertificatesFromExcelInput?.click();
+});
+
+elements.exportCertificatesFromExcelInput?.addEventListener("change", async (event) => {
+  const file = event.target.files?.[0];
+  if (!file) return;
+  const button = elements.exportCertificatesFromExcelBtn;
+  const originalText = button?.textContent || "تحميل ملف طلاب وتصدير شهاداتهم";
+  if (button) {
+    button.disabled = true;
+    button.textContent = "جارٍ مطابقة الطلاب...";
+  }
+  setSpreadsheetStatus(elements.certificateExcelStatus, "جارٍ قراءة الملف ومطابقة كل طالب مع أحدث تقييم مناسب...");
+  try {
+    const result = await exportCertificatesFromSpreadsheet(file);
+    if (result.cancelled) {
+      setSpreadsheetStatus(elements.certificateExcelStatus, "تم إلغاء التصدير، ولم تتغير حالة أي شهادة في قاعدة البيانات.");
+      return;
+    }
+    const skippedParts = [];
+    if (result.issues.length) skippedParts.push(`${result.issues.length} صف غير مطابق`);
+    if (result.duplicateCount) skippedParts.push(`${result.duplicateCount} صف مكرر`);
+    const skippedNote = skippedParts.length ? `، مع تجاوز ${skippedParts.join(" و")}` : "";
+    const message = `تم تصدير ${result.count} شهادة${skippedNote} دون تغيير حالتها في قاعدة البيانات.`;
+    setSpreadsheetStatus(elements.certificateExcelStatus, message, "success");
+    setToast(`تم تصدير ${result.count} شهادة دون تحديث حالة الشهادة.`);
+  } catch (error) {
+    const message = spreadsheetErrorText(error);
+    setSpreadsheetStatus(elements.certificateExcelStatus, message, "error");
+    setToast(error.message || "تعذر تصدير الشهادات من الملف", true);
+  } finally {
+    event.target.value = "";
+    if (button) {
+      button.disabled = false;
+      button.textContent = originalText;
+    }
   }
 });
 
@@ -2707,5 +3173,3 @@ toggleAccountAssignmentFields(elements.accountForm);
 updateCertificateFontStatus();
 
 loadDashboard();
-
-

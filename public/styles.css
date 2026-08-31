@@ -1678,6 +1678,32 @@ input[type="email"] {
   flex-wrap: wrap;
 }
 
+.file-action-group {
+  display: inline-flex;
+  align-items: center;
+}
+
+.student-import-head {
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.import-status {
+  display: block;
+  margin: 0.7rem 0 1rem;
+  line-height: 1.7;
+}
+
+.import-status.success {
+  color: var(--primary);
+  font-weight: 700;
+}
+
+.import-status.error {
+  color: var(--danger, #a32626);
+  font-weight: 700;
+}
+
 .grade-card.selected-certificate {
   border-color: var(--accent);
   box-shadow: 0 0 0 1px rgba(199, 154, 59, 0.28), var(--shadow-sm);
@@ -1723,6 +1749,12 @@ input[type="email"] {
 
   .certificate-toolbar-actions > * {
     flex: 1 1 auto;
+  }
+
+  .file-action-group,
+  .file-action-group > button,
+  .student-import-head > .file-action-group {
+    width: 100%;
   }
 }
 
